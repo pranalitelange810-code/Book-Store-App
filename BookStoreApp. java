@@ -1,0 +1,70 @@
+/**
+ * Book Store App
+ * Author: Pranali Telange
+ */
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Book {
+    String name;
+    int price;
+    int stock;
+
+    Book(String name, int price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+}
+
+public class BookStoreApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Book> books = new ArrayList<>();
+
+        books.add(new Book("Atomic Habits", 299, 10));
+        books.add(new Book("Rich Dad Poor Dad", 349, 8));
+        books.add(new Book("Wings of Fire", 199, 12));
+        books.add(new Book("The Alchemist", 250, 5));
+
+        int totalBill = 0;
+
+        System.out.println("WELCOME TO PRANALI BOOK STORE");
+
+        while (true) {
+            System.out.println("\n--- Available Books ---");
+            for (int i = 0; i < books.size(); i++) {
+                Book book = books.get(i);
+                System.out.println((i + 1) + ". " + book.name + " - Rs." + book.price + " (Stock: " + book.stock + ")");
+            }
+            System.out.println("5. Generate Bill & Exit");
+            System.out.print("\nEnter book number to buy: ");
+            int choice = scanner.nextInt();
+
+            if (choice == 5) {
+                break;
+            }
+
+            if (choice < 1 || choice > 4) {
+                System.out.println("Invalid choice! Please try again.");
+                continue;
+            }
+
+            Book selectedBook = books.get(choice - 1);
+
+            if (selectedBook.stock == 0) {
+                System.out.println("Sorry, This book is out of stock!");
+                continue;
+            }
+
+            selectedBook.stock--;
+            totalBill += selectedBook.price;
+            System.out.println(selectedBook.name + " added! Current Bill: Rs." + totalBill);
+        }
+
+        System.out.println("\nFINAL BILL: Rs." + totalBill);
+        System.out.println("Thank You! Visit Again!");
+        scanner.close();
+    }
+}
